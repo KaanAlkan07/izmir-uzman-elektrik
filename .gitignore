@@ -1,0 +1,9 @@
+node_modules/
+.tmp/
+.taste-skill/
+docs/web-guidance.md
+*.zip
+dist/
+dist-github/
+.openai/
+docs/

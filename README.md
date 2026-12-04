@@ -1,6 +1,6 @@
 # İzmir Uzman Elektrik
 
-Buca, Karabağlar, Konak ve Gaziemir odaklı, özgün logolu ve mobil uyumlu elektrikçi sitesi. Bağımlılıksız statik HTML, CSS ve JavaScript; Node.js 22+ yeterli.
+Buca, Karabağlar, Konak, Balçova ve Gaziemir odaklı, özgün logolu ve mobil uyumlu elektrikçi sitesi. Bağımlılıksız statik HTML, CSS ve JavaScript; Node.js 22+ yeterli.
 
 Yerel kullanım: npm run build, npm test, npm run dev.
 Yerel önizleme: http://127.0.0.1:4173

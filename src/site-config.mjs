@@ -9,7 +9,7 @@ export const site = {
   address: 'Örnek Mahallesi, Örnek Sokak No: 00, İzmir',
   addressConfirmed: false,
   hours: 'Çalışma saatleri yakında paylaşılacak.',
-  areas: ['Buca', 'Karabağlar', 'Konak', 'Gaziemir'],
+  areas: ['Buca', 'Karabağlar', 'Konak', 'Balçova', 'Gaziemir'],
 };
 
 export const areaLabel = new Intl.ListFormat('tr', { style: 'long', type: 'conjunction' }).format(site.areas);

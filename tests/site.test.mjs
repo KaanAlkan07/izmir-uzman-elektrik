@@ -8,8 +8,8 @@ const root = resolve('dist');
 const basePath = (process.env.SITE_BASE_PATH || '').replace(/\/+$/, '');
 const pages = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? pages(join(dir, entry.name)) : entry.name.endsWith('.html') ? [join(dir, entry.name)] : []);
 
-test('dört hizmet bölgesi ve hizmetler ayrı, okunabilir HTML sayfalarıdır', () => {
-  for (const path of ['index.html', 'buca-elektrikci/index.html', 'karabaglar-elektrikci/index.html', 'konak-elektrikci/index.html', 'gaziemir-elektrikci/index.html', 'hizmetler/elektrik-ariza/index.html', 'iletisim/index.html']) {
+test('beş hizmet bölgesi ve hizmetler ayrı, okunabilir HTML sayfalarıdır', () => {
+  for (const path of ['index.html', 'buca-elektrikci/index.html', 'karabaglar-elektrikci/index.html', 'konak-elektrikci/index.html', 'balcova-elektrikci/index.html', 'gaziemir-elektrikci/index.html', 'hizmetler/elektrik-ariza/index.html', 'iletisim/index.html']) {
     assert.ok(existsSync(join(root, path)), `${path} oluşturulmalı`);
     const html = readFileSync(join(root, path), 'utf8');
     assert.equal((html.match(/<h1[ >]/g) || []).length, 1);

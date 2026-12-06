@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { site } from '../src/site-config.mjs';
 
 const root = resolve('dist');
 const basePath = (process.env.SITE_BASE_PATH || '').replace(/\/+$/, '');
@@ -18,15 +19,21 @@ test('beş hizmet bölgesi ve hizmetler ayrı, okunabilir HTML sayfalarıdır', 
   }
 });
 
-test('taslak sayfalar dizine kapalıdır ve örnek numaraya arama başlatmaz', () => {
+test('arama erişimi yayın moduna uyar ve yalnızca doğrulanmış iş numarası kullanılır', () => {
   assert.ok(existsSync(join(root, 'index.html')), 'Site oluşturulmalı');
   for (const file of pages(root)) {
     const html = readFileSync(file, 'utf8');
-    assert.match(html, /name="robots" content="noindex, nofollow"/);
-    assert.doesNotMatch(html, /href="(?:tel:|https:\/\/wa\.me\/)/);
+    if (site.preview) {
+      assert.match(html, /name="robots" content="noindex, nofollow"/);
+      assert.doesNotMatch(html, /href="tel:/);
+    } else {
+      assert.match(html, file.endsWith('404.html') ? /name="robots" content="noindex, follow"/ : /name="robots" content="index, follow/);
+      assert.match(html, /href="tel:\+905428353560"/);
+    }
+    assert.doesNotMatch(html, /wa\.me|WhatsApp|streetAddress|Örnek Mahallesi/);
     assert.doesNotMatch(html, /"@type":"(?:Electrician|AggregateRating|Review)"/);
   }
-  assert.match(readFileSync(join(root, 'robots.txt'), 'utf8'), /Disallow: \/\s/);
+  assert.match(readFileSync(join(root, 'robots.txt'), 'utf8'), site.preview ? /Disallow: \/\s/ : /Allow: \/\s/);
 });
 
 test('tüm yerel sayfa, stil ve görsel bağlantıları geçerli dosyalara gider', () => {
@@ -46,7 +53,7 @@ test('gerçek iletişim bilgisi olmadan yayın modu açılamaz', async () => {
   const modulePath = resolve('src/site-config.mjs');
   assert.ok(existsSync(modulePath), 'Yayın doğrulaması oluşturulmalı');
   const { site, validatePublication } = await import(pathToFileURL(modulePath).href);
-  assert.throws(() => validatePublication({ ...site, preview: false }), /telefon|adres/i);
+  assert.throws(() => validatePublication({ ...site, preview: false, phoneE164: '' }), /telefon/i);
 });
 
 test('yayın modunda ekrandaki numara gerçek arama numarasıyla aynı olmalıdır', async () => {

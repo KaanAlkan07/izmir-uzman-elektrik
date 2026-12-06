@@ -9,7 +9,7 @@ test('GitHub Pages alt dizininde bütün sayfalar, formlar ve varlık bağlantı
   const basePath = '/izmir-uzman-elektrik';
   const siteOrigin = 'https://kaanalkaN07.github.io'.toLowerCase();
   execFileSync(process.execPath, ['scripts/build.mjs'], {
-    env: { ...process.env, BUILD_DIR: output, SITE_BASE_PATH: basePath, SITE_ORIGIN: siteOrigin },
+    env: { ...process.env, BUILD_DIR: output, SITE_BASE_PATH: basePath, SITE_ORIGIN: siteOrigin, SITE_PREVIEW: 'true' },
     stdio: 'pipe',
   });
   assert.ok(existsSync(join(output, 'index.html')), 'GitHub Pages çıktısı ayrı klasöre oluşturulmalı');

@@ -1,14 +1,14 @@
 export const site = {
   name: 'İzmir Uzman Elektrik',
-  origin: (process.env.SITE_ORIGIN || 'https://kaanalKan07.github.io').replace(/\/+$/, ''),
+  origin: (process.env.SITE_ORIGIN || 'https://izmiruzmanelektrik.com').replace(/\/+$/, ''),
   basePath: (process.env.SITE_BASE_PATH || '').replace(/\/+$/, ''),
-  preview: true,
-  phoneDisplay: '0 (5XX) XXX XX XX',
-  phoneE164: '',
+  preview: process.env.SITE_PREVIEW === 'true',
+  phoneDisplay: '0 (542) 835 35 60',
+  phoneE164: '+905428353560',
   whatsappE164: '',
-  address: 'Örnek Mahallesi, Örnek Sokak No: 00, İzmir',
+  address: '',
   addressConfirmed: false,
-  hours: 'Çalışma saatleri yakında paylaşılacak.',
+  hours: '7/24 (haftanın her günü, 24 saat)',
   areas: ['Buca', 'Karabağlar', 'Konak', 'Balçova', 'Gaziemir'],
 };
 
@@ -21,7 +21,6 @@ export function validatePublication(config) {
   const displayedDigits = String(config.phoneDisplay).replace(/\D/g, '');
   const displayedE164 = '+' + (displayedDigits.startsWith('0') ? '90' + displayedDigits.slice(1) : displayedDigits);
   if (displayedE164 !== config.phoneE164) throw new Error('Yayında görünen telefon, aranan gerçek telefonla aynı olmalı.');
-  if (!/^\+90\d{10}$/.test(config.whatsappE164)) throw new Error('Yayın için gerçek WhatsApp telefon numarası gerekli.');
-  if (!config.addressConfirmed || !config.address || /örnek|eklenecek|xxx/i.test(config.address)) throw new Error('Yayın için onaylı gerçek adres gerekli.');
+  if (config.addressConfirmed && (!config.address || /örnek|eklenecek|xxx/i.test(config.address))) throw new Error('Herkese açık adres doğrulanmış olmalı.');
   if (!config.origin.startsWith('https://') || /localhost|\.example/.test(config.origin)) throw new Error('Yayın için gerçek HTTPS site adresi gerekli.');
 }

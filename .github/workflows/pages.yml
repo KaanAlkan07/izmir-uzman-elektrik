@@ -29,11 +29,13 @@ jobs:
       - name: Build website
         run: npm run build
         env:
+          SITE_PREVIEW: 'true'
           SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Verify pages and preview safeguards
         run: npm test
         env:
+          SITE_PREVIEW: 'true'
           SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
           SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - name: Upload built website

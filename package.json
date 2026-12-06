@@ -6,6 +6,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
-    "test": "node --test tests/site.test.mjs tests/pages-deploy.test.mjs"
+    "test": "node --test tests/site.test.mjs tests/pages-deploy.test.mjs tests/cloudflare-deploy.test.mjs"
   }
 }
